@@ -11,8 +11,15 @@
   services.radarr = {
     enable = true;
     openFirewall = true;
+
     group = "media";
     user = "media";
+
+    settings.auth = {
+      method = "Forms";
+      required = "DisabledForLocalAddresses";
+      trustcgnatipaddresses = true;
+    };
   };
 
   services.bazarr = {
@@ -46,6 +53,12 @@
 
     group = "media";
     user = "media";
+
+    settings.auth = {
+      method = "Forms";
+      required = "DisabledForLocalAddresses";
+      trustcgnatipaddresses = true;
+    };
   };
 
   services.recyclarr = {
