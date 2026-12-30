@@ -13,6 +13,7 @@
     ./sensors.nix
     ./loki.nix
     ./nextcloud.nix
+    ./openclaw.nix
     ./postgresql.nix
     ./arr.nix
     ./jellyfin.nix

@@ -17,6 +17,8 @@ sections:
         url: http://nextcloud.nimbus.fard.pl
       - title: Grafana
         url: http://nimbus.fard.pl/grafana
+      - title: OpenClaw
+        url: http://nimbus.fard.pl/openclaw
 
   - name: Smart Home
     icon: fas fa-rocket

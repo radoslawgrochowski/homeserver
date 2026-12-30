@@ -22,4 +22,5 @@ in
   "home-assistant-secrets.age".publicKeys = home;
   "palworld-environment.age".publicKeys = home;
   "wifi-passwords.age".publicKeys = home ++ [ fawkes ];
+  "openclaw-environment.age".publicKeys = home;
 }
