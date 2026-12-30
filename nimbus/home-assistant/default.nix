@@ -123,4 +123,11 @@
       return = "301 $scheme://$http_host:8123";
     };
   };
+
+  homepage.services."smart home"."home assistant" = {
+    title = "Home Assistant";
+    href = "http://nimbus.fard.pl/hass";
+    icon = "home-assistant.png";
+    description = "Home automation";
+  };
 }

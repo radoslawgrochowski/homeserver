@@ -20,6 +20,7 @@ Keep README.md as the primary source for project conventions and information.
 
 - **Imports**: Group common imports at module top, use relative paths
 - **Structure**: Modular configuration - one service per file when possible
+- **Attrsets**: When a file declares multiple entries under the same attr, group them under a single nested attrset assignment instead of repeating dotted paths (e.g. `foo.services.media = { bar = { ...; }; baz = { ...; }; };`); keep a single entry as a dotted assignment (e.g. `foo.services.media.bar = { ...; };`)
 - **Comments**: Avoid obvious comments. Code should be self-documenting through clear naming and structure
 
 ## Post-Edit Validation

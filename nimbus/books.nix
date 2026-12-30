@@ -53,4 +53,19 @@
       return = "301 $scheme://$http_host:8082";
     };
   };
+
+  homepage.services.media = {
+    shelfmark = {
+      title = "Shelfmark";
+      href = "http://nimbus.fard.pl/shelfmark";
+      icon = "shelfmark.png";
+      description = "Ebook ingest";
+    };
+    calibre-web = {
+      title = "Calibre-Web";
+      href = "http://nimbus.fard.pl/books";
+      icon = "calibre-web.png";
+      description = "Ebooks";
+    };
+  };
 }

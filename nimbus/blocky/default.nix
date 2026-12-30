@@ -81,4 +81,11 @@ in
       }
     ];
   };
+
+  homepage.services.monitoring.blocky = {
+    title = "Blocky";
+    href = "http://nimbus.fard.pl:${toString httpPort}";
+    icon = "blocky.png";
+    description = "DNS filtering";
+  };
 }

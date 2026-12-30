@@ -5,7 +5,7 @@
     ./users.nix
     ./networking.nix
     ./containers.nix
-    ./dashy
+    ./homepage
     ./blocky
     ./secrets.nix
     ./grafana

@@ -215,6 +215,39 @@
     };
   };
 
+  homepage.services.media = {
+    radarr = {
+      title = "Radarr";
+      href = "http://nimbus.fard.pl/radarr";
+      icon = "radarr.png";
+      description = "Movies";
+    };
+    sonarr = {
+      title = "Sonarr";
+      href = "http://nimbus.fard.pl/sonarr";
+      icon = "sonarr.png";
+      description = "TV shows";
+    };
+    prowlarr = {
+      title = "Prowlarr";
+      href = "http://nimbus.fard.pl/prowlarr";
+      icon = "prowlarr.png";
+      description = "Indexers";
+    };
+    bazarr = {
+      title = "Bazarr";
+      href = "http://nimbus.fard.pl/bazarr";
+      icon = "bazarr.png";
+      description = "Subtitles";
+    };
+    sabnzbd = {
+      title = "SABnzbd";
+      href = "http://nimbus.fard.pl/sabnzbd";
+      icon = "sabnzbd.png";
+      description = "Downloads";
+    };
+  };
+
   # FIXME
   nixpkgs.config.permittedInsecurePackages = [
     "aspnetcore-runtime-6.0.36"

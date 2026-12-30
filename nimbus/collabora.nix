@@ -88,4 +88,11 @@
     "127.0.0.1" = [ config.services.collabora-online.settings.server_name ];
     "::1" = [ config.services.collabora-online.settings.server_name ];
   };
+
+  homepage.services.links.collabora = {
+    title = "Collabora";
+    href = "https://${config.services.collabora-online.settings.server_name}";
+    icon = "mdi-file-document-multiple-outline";
+    description = "Office via Nextcloud";
+  };
 }

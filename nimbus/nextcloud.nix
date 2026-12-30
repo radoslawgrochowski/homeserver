@@ -149,4 +149,11 @@
     "127.0.0.1" = [ config.services.nextcloud.hostName ];
     "::1" = [ config.services.nextcloud.hostName ];
   };
+
+  homepage.services.links.nextcloud = {
+    title = "Nextcloud";
+    href = "https://${config.services.nextcloud.hostName}";
+    icon = "nextcloud.png";
+    description = "Files";
+  };
 }

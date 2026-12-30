@@ -62,4 +62,11 @@
       '';
     };
   };
+
+  homepage.services.links.openclaw = {
+    title = "OpenClaw";
+    href = "http://nimbus.fard.pl/openclaw";
+    icon = "mdi-robot-outline";
+    description = "AI assistant";
+  };
 }

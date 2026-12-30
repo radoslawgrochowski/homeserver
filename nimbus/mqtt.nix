@@ -45,4 +45,11 @@
       return = "301 $scheme://$http_host:8083";
     };
   };
+
+  homepage.services."smart home".zigbee2mqtt = {
+    title = "Zigbee2Mqtt";
+    href = "http://nimbus.fard.pl/z2m";
+    icon = "zigbee2mqtt.png";
+    description = "Zigbee devices";
+  };
 }

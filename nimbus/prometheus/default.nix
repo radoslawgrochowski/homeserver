@@ -41,4 +41,11 @@ in
       }
     ];
   };
+
+  homepage.services.monitoring.prometheus = {
+    title = "Prometheus";
+    href = "http://nimbus.fard.pl:${toString config.services.prometheus.port}";
+    icon = "prometheus.png";
+    description = "Metrics";
+  };
 }

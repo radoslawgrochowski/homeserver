@@ -44,4 +44,11 @@
       recommendedProxySettings = true;
     };
   };
+
+  homepage.services.monitoring.grafana = {
+    title = "Grafana";
+    href = "http://nimbus.fard.pl/grafana/";
+    icon = "grafana.png";
+    description = "Monitoring dashboards";
+  };
 }

@@ -44,4 +44,11 @@
       return = "301 $scheme://$http_host:8096";
     };
   };
+
+  homepage.services.media.jellyfin = {
+    title = "Jellyfin";
+    href = "http://nimbus.fard.pl/jellyfin";
+    icon = "jellyfin.png";
+    description = "Movies and TV";
+  };
 }
