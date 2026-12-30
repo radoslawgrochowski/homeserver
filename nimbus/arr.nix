@@ -34,18 +34,18 @@
     openFirewall = true;
   };
 
-  # FIXME config does not work properly
-  # need to edit /var/lib/sabnzbd/sabnzbd.ini manually:
-  #   change host to 0.0.0.0
-  #   change port to 8800
-  # and then reload
   services.sabnzbd = {
     enable = true;
+    configFile = null;
+    openFirewall = true;
     group = "media";
     user = "media";
-  };
 
-  networking.firewall.allowedTCPPorts = [ 8800 ];
+    settings.misc = {
+      host = "0.0.0.0";
+      port = 8800;
+    };
+  };
 
   services.sonarr = {
     enable = true;
