@@ -44,7 +44,6 @@
         model.primary = "opencode-go/deepseek-v4.1-flash";
         models = {
           "opencode-go/deepseek-v4.1-flash".alias = "DeepSeek V4.1 Flash (chat, opencode-go)";
-          "opencode-go/gemini-4-argon".alias = "Gemini 4 Argon (deep reasoning, opencode-go)";
           "opencode-go/muse-ember-1.1".alias = "Muse Ember 1.1 (common coding, opencode-go)";
           "opencode-go/glm-5.4".alias = "GLM-5.4 (deep coding, opencode-go)";
         };
