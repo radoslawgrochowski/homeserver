@@ -7,7 +7,6 @@
 {
   imports = [ inputs.nix-openclaw.nixosModules.openclaw-gateway ];
 
-  # KEY=value lines: OPENCLAW_GATEWAY_TOKEN, OPENCODE_API_KEY
   age.secrets.openclaw-environment = {
     file = ../secrets/openclaw-environment.age;
     owner = "openclaw";
@@ -16,15 +15,25 @@
 
   systemd.tmpfiles.rules = [
     "d /tank/openclaw/workspace 0750 openclaw openclaw - -"
+    "d /tank/openclaw/workspace-coder 0750 openclaw openclaw - -"
   ];
 
   environment.systemPackages = [ pkgs.openclaw ];
+
+  users.users.openclaw.packages = [
+    pkgs.gh
+    pkgs.opencode
+  ];
 
   services.openclaw-gateway = {
     enable = true;
     stateDir = "/tank/openclaw";
     environmentFiles = [ config.age.secrets.openclaw-environment.path ];
     environment.OPENCLAW_NIX_MODE = "1";
+    servicePath = [
+      pkgs.gh
+      pkgs.opencode
+    ];
 
     config = {
       gateway = {
@@ -39,15 +48,37 @@
         };
       };
 
-      agents.defaults = {
-        workspace = "/tank/openclaw/workspace";
-        model.primary = "opencode-go/deepseek-v4.1-flash";
-        models = {
-          "opencode-go/deepseek-v4.1-flash".alias = "DeepSeek V4.1 Flash (chat, opencode-go)";
-          "opencode-go/muse-ember-1.1".alias = "Muse Ember 1.1 (common coding, opencode-go)";
-          "opencode-go/glm-5.4".alias = "GLM-5.4 (deep coding, opencode-go)";
+      agents = {
+        ownership = "explicit";
+        defaults = {
+          systemAgent.agentId = "main";
+          sandbox.mode = "off";
+          models = {
+            "opencode-go/deepseek-v4.1-flash".alias = "DeepSeek V4.1 Flash (chat, opencode-go)";
+            "opencode-go/muse-ember-1.1".alias = "Muse Ember 1.1 (common coding, opencode-go)";
+          };
+        };
+        entries = {
+          main = {
+            workspace = "/tank/openclaw/workspace";
+            model.primary = "opencode-go/deepseek-v4.1-flash";
+            subagents = {
+              allowAgents = [ "coder" ];
+              delegationMode = "prefer";
+            };
+          };
+          coder = {
+            name = "Coder";
+            workspace = "/tank/openclaw/workspace-coder";
+            model.primary = "opencode-go/muse-ember-1.1";
+            tools.profile = "coding";
+            sandbox.mode = "off";
+            subagents.allowAgents = [ ];
+          };
         };
       };
+
+      skills.entries.coding-agent.enabled = true;
     };
   };
 
